@@ -1,0 +1,217 @@
+.header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px var(--gutter);
+  transition: background 320ms var(--ease-out), border-color 320ms ease, padding 320ms var(--ease-out);
+  border-bottom: 1px solid transparent;
+}
+
+// While the header is at the top of the page it sits over the dark
+// cinematic hero. Even in light mode, its text/icons must read as light
+// against that dark backdrop. Only after scrolling past the hero does
+// the header switch to the active theme palette.
+[data-theme='light'] .header:not(.scrolled) {
+  --fg: #ededeb;
+  --fg-muted: rgba(237, 237, 235, 0.65);
+  --border: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.18);
+  --surface-glass: rgba(255, 255, 255, 0.06);
+  --surface-glass-strong: rgba(255, 255, 255, 0.1);
+  --accent: #d4a85a;
+}
+
+.scrolled {
+  background: rgba(8, 8, 8, 0.66);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-bottom-color: var(--border);
+  padding: 12px var(--gutter);
+}
+
+[data-theme='light'] .scrolled {
+  background: rgba(246, 244, 239, 0.78);
+}
+
+.logo {
+  display: flex; align-items: center; gap: 12px;
+  font-family: var(--font-serif);
+  font-size: 22px;
+  letter-spacing: 0.02em;
+  color: var(--fg);
+  position: relative; z-index: 2;
+}
+
+.logoMark {
+  width: 36px; height: 36px;
+  display: grid; place-items: center;
+  border-radius: 10px;
+  background: linear-gradient(140deg, var(--gold-400), var(--gold-700));
+  color: var(--ink-950);
+  font-weight: 700;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  box-shadow: 0 6px 20px rgba(212,168,90,0.25);
+}
+
+.logoLabel { display: flex; flex-direction: column; line-height: 1; }
+.logoLabel small {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.22em;
+  color: var(--fg-muted);
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+
+.nav {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 999px;
+  background: var(--surface-glass);
+  border: 1px solid var(--border);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  @media (min-width: 64em) { display: inline-flex; }
+}
+
+.navItem {
+  padding: 10px 18px;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--fg-muted);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: color 200ms ease, background 200ms ease;
+
+  &:hover {
+    color: var(--fg);
+    background: var(--surface-glass-strong);
+  }
+}
+
+.actions {
+  display: flex; align-items: center; gap: 12px;
+}
+
+.iconBtn {
+  width: 42px; height: 42px;
+  display: grid; place-items: center;
+  border-radius: 999px;
+  background: var(--surface-glass);
+  border: 1px solid var(--border);
+  color: var(--fg);
+  cursor: pointer;
+  transition: border-color 220ms ease, color 220ms ease, background 220ms ease;
+
+  &:hover { border-color: var(--accent); color: var(--accent); }
+}
+
+.burger {
+  width: 42px; height: 42px;
+  display: grid; place-items: center;
+  border-radius: 999px;
+  background: var(--surface-glass);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  position: relative;
+
+  span {
+    position: absolute;
+    width: 18px; height: 1.5px;
+    background: var(--fg);
+    border-radius: 2px;
+    transition: transform 320ms var(--ease-out), top 220ms ease, opacity 200ms ease;
+  }
+  span:nth-child(1) { top: 16px; }
+  span:nth-child(2) { top: 24px; }
+
+  @media (min-width: 64em) { display: none; }
+
+  &.open span:nth-child(1) { top: 20px; transform: rotate(45deg); }
+  &.open span:nth-child(2) { top: 20px; transform: rotate(-45deg); }
+}
+
+.cta {
+  display: none;
+  @media (min-width: 48em) { display: inline-flex; }
+}
+
+// Mobile menu overlay — always dark cinematic, regardless of theme.
+.mobileWrap {
+  position: fixed; inset: 0; z-index: 90;
+  pointer-events: none;
+
+  --fg: #ededeb;
+  --fg-muted: rgba(237, 237, 235, 0.55);
+  --border: rgba(255, 255, 255, 0.08);
+  --accent: #d4a85a;
+}
+
+.mobileBg {
+  position: absolute; inset: 0;
+  background: rgba(5,5,5,0.94);
+  backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px);
+  opacity: 0;
+  transition: opacity 360ms var(--ease-out);
+}
+
+.mobilePanel {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column;
+  padding: calc(var(--header-h) + 32px) var(--gutter) 32px;
+  gap: 8px;
+}
+
+.mobileWrap.open { pointer-events: auto; }
+.mobileWrap.open .mobileBg { opacity: 1; }
+
+.mobileItem {
+  font-family: var(--font-serif);
+  font-size: clamp(34px, 8vw, 56px);
+  color: var(--fg);
+  letter-spacing: -0.01em;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--border);
+  cursor: pointer;
+  transform: translateY(40px);
+  opacity: 0;
+  transition: transform 700ms var(--ease-out), opacity 600ms ease, color 220ms ease;
+
+  &:hover { color: var(--accent); }
+}
+
+.mobileWrap.open .mobileItem {
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.mobileMeta {
+  margin-top: auto;
+  display: flex; flex-direction: column; gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fg-muted);
+}
+
+// Scroll progress bar
+.progress {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  height: 1.5px;
+  background: linear-gradient(90deg, var(--accent), var(--gold-300));
+  transform-origin: 0 0;
+  width: 100%;
+}

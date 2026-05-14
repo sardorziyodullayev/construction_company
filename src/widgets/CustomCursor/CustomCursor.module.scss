@@ -1,0 +1,56 @@
+.cursor {
+  position: fixed;
+  top: 0; left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  mix-blend-mode: difference;
+  transform: translate(-50%, -50%);
+
+  @media (hover: none), (pointer: coarse) { display: none; }
+}
+
+.dot {
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 220ms var(--ease-out), opacity 220ms ease;
+}
+
+.ring {
+  position: fixed;
+  top: 0; left: 0;
+  width: 36px; height: 36px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.7);
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  mix-blend-mode: difference;
+  transition: width 280ms var(--ease-out), height 280ms var(--ease-out), border-color 220ms ease, background 220ms ease;
+
+  @media (hover: none), (pointer: coarse) { display: none; }
+}
+
+.ring.hover {
+  width: 64px; height: 64px;
+  border-color: var(--accent);
+  background: rgba(212, 168, 90, 0.12);
+}
+
+.ring.text {
+  width: 96px; height: 96px;
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.ringText {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.18em;
+  color: #0a0a0a;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 220ms ease;
+}
+
+.ring.text .ringText { opacity: 1; }

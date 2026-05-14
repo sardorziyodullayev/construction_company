@@ -1,0 +1,19 @@
+.wrap {
+  display: inline;
+}
+
+.line {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+  padding-bottom: 0.06em;
+}
+
+.inner {
+  display: inline-block;
+  transform: translateY(105%);
+  transition: transform var(--dur, 1100ms) var(--ease-out);
+  will-change: transform;
+}
+
+.visible .inner { transform: translateY(0); }

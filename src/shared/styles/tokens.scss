@@ -1,0 +1,105 @@
+// =========================
+// QASR Design Tokens
+// Premium dark luxury system
+// =========================
+
+:root {
+  // -- Brand: warm gold against deep obsidian
+  --gold-50:  #fbf5e6;
+  --gold-100: #f3e3b5;
+  --gold-200: #e9cf85;
+  --gold-300: #ddb95a;
+  --gold-400: #d4a85a;
+  --gold-500: #c8943b;
+  --gold-600: #a8771e;
+  --gold-700: #7c5a1f;
+  --gold-800: #4f3a14;
+  --gold-900: #2a1f0b;
+
+  // -- Neutrals
+  --ink-0:   #ffffff;
+  --ink-50:  #f7f6f4;
+  --ink-100: #ececea;
+  --ink-200: #d6d6d2;
+  --ink-300: #a8a8a3;
+  --ink-400: #6f6f6a;
+  --ink-500: #4a4a46;
+  --ink-600: #2b2b28;
+  --ink-700: #1a1a18;
+  --ink-800: #111110;
+  --ink-900: #0a0a0a;
+  --ink-950: #050505;
+
+  // -- Semantic (dark theme baseline)
+  --bg:        var(--ink-950);
+  --bg-elev-1: var(--ink-900);
+  --bg-elev-2: var(--ink-800);
+  --bg-elev-3: var(--ink-700);
+
+  --surface-glass: rgba(255, 255, 255, 0.04);
+  --surface-glass-strong: rgba(255, 255, 255, 0.08);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+
+  --fg:       #ededeb;
+  --fg-muted: #a4a49f;
+  --fg-dim:   #6f6f6a;
+
+  --accent:        var(--gold-400);
+  --accent-strong: var(--gold-300);
+  --accent-glow:   rgba(212, 168, 90, 0.35);
+
+  --success: #58c79a;
+  --warning: #f0b246;
+  --danger:  #e26a6a;
+
+  // -- Typography
+  --font-sans:    'Inter', system-ui, -apple-system, sans-serif;
+  --font-serif:   'Fraunces', 'Times New Roman', serif;
+  --font-mono:    'JetBrains Mono', ui-monospace, monospace;
+
+  // -- Layout
+  --max-w: 1440px;
+  --gutter: clamp(20px, 4vw, 56px);
+  --section-y: clamp(72px, 10vw, 160px);
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+  --radius-xl: 32px;
+
+  // -- Motion
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-inout: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  // -- Shadow
+  --shadow-soft: 0 1px 2px rgba(0,0,0,0.4), 0 8px 24px rgba(0,0,0,0.35);
+  --shadow-elev: 0 4px 12px rgba(0,0,0,0.35), 0 24px 64px rgba(0,0,0,0.55);
+  --shadow-glow: 0 0 0 1px rgba(212,168,90,0.18), 0 12px 40px rgba(212,168,90,0.18);
+
+  --header-h: 76px;
+}
+
+[data-theme='light'] {
+  --bg:        #f6f4ef;
+  --bg-elev-1: #ffffff;
+  --bg-elev-2: #ffffff;
+  --bg-elev-3: #ffffff;
+
+  --surface-glass: rgba(20, 20, 20, 0.04);
+  --surface-glass-strong: rgba(20, 20, 20, 0.08);
+  --border: rgba(20, 20, 20, 0.08);
+  --border-strong: rgba(20, 20, 20, 0.14);
+
+  --fg:       #0f0f0e;
+  --fg-muted: #4a4a46;
+  --fg-dim:   #7c7c78;
+
+  --accent:        var(--gold-600);
+  --accent-strong: var(--gold-700);
+  --accent-glow:   rgba(168, 119, 30, 0.22);
+
+  --shadow-soft: 0 1px 2px rgba(20,20,20,0.06), 0 8px 24px rgba(20,20,20,0.08);
+  --shadow-elev: 0 4px 12px rgba(20,20,20,0.08), 0 24px 64px rgba(20,20,20,0.12);
+  --shadow-glow: 0 0 0 1px rgba(168,119,30,0.2), 0 12px 40px rgba(168,119,30,0.18);
+}

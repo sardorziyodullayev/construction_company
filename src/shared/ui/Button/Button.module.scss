@@ -1,0 +1,89 @@
+.btn {
+  --bg: var(--accent);
+  --fg: var(--ink-950);
+  --bd: transparent;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 28px;
+  height: 52px;
+  border-radius: 999px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  color: var(--fg);
+  background: var(--bg);
+  border: 1px solid var(--bd);
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 220ms var(--ease-out),
+    color 240ms ease,
+    box-shadow 240ms ease,
+    border-color 240ms ease;
+  will-change: transform;
+
+  &::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(120% 60% at 50% 0%, rgba(255,255,255,0.18), transparent 60%);
+    opacity: 0;
+    transition: opacity 250ms ease;
+    z-index: -1;
+  }
+
+  &:hover { transform: translateY(-2px); box-shadow: var(--shadow-glow); }
+  &:hover::before { opacity: 1; }
+  &:active { transform: translateY(0); }
+
+  .label, .icon { position: relative; z-index: 1; }
+  .icon { display: inline-flex; transition: transform 240ms var(--ease-out); }
+  &:hover .icon { transform: translateX(3px); }
+
+  &.full { width: 100%; }
+  &.sm { height: 42px; padding: 0 20px; font-size: 13px; }
+  &.lg { height: 60px; padding: 0 36px; font-size: 15px; }
+}
+
+.primary {
+  --bg: var(--accent);
+  --fg: var(--ink-950);
+  box-shadow: 0 8px 24px rgba(212,168,90,0.18);
+}
+
+.ghost {
+  --bg: transparent;
+  --fg: var(--fg);
+  --bd: var(--border-strong);
+
+  &:hover {
+    --bg: var(--surface-glass-strong);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+}
+
+.glass {
+  --bg: var(--surface-glass-strong);
+  --fg: var(--fg);
+  --bd: var(--border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+
+  &:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+}
+
+.dark {
+  --bg: var(--ink-900);
+  --fg: var(--ink-50);
+  --bd: var(--ink-800);
+  &:hover { background: #000; }
+}
